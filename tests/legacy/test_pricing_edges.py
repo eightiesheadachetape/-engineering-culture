@@ -161,3 +161,20 @@ def test_delivery_exact_threshold_and_regions():
         )
         == 901
     )
+
+
+def test_delivery_regions_and_unknown_region():
+    items = [{"name": "item", "price": 400, "quantity": 1}]
+
+    assert calculate_order_total(items, "guest", None, "local") == 400
+    assert calculate_order_total(items, "guest", None, "national") == 460
+    assert calculate_order_total(items, "guest", None, "international") == 550
+    assert calculate_order_total(items, "guest", None, "unknown") == 550
+
+
+def test_promo_combined_with_delivery_threshold():
+    at_threshold_items = [{"name": "item", "price": 850, "quantity": 1}]
+    assert calculate_order_total(at_threshold_items, "guest", "SPRING", "national") == 860
+
+    above_threshold_items = [{"name": "item", "price": 900, "quantity": 1}]
+    assert calculate_order_total(above_threshold_items, "guest", "SPRING", "national") == 850
