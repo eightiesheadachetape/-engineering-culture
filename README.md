@@ -29,6 +29,10 @@ cd -engineering-culture
 cp .env.example .env
 make run
 
+## Запуск з релізу
+
+docker run --rm -p 8000:8000 ghcr.io/eightiesheadachetape/-engineering-culture:v0.1.0
+
 ## Тести і лінтер
 
 Для запуску тестів і перевірки стилю коду виконайте `make test` та `make lint`:
