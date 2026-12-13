@@ -1,5 +1,7 @@
 # Черга на консультацію
 
+[![CI](https://github.com/eightiesheadachetape/-engineering-culture/actions/workflows/ci.yml/badge.svg)](https://github.com/eightiesheadachetape/-engineering-culture/actions/workflows/ci.yml)
+
 Веб-сервіс на FastAPI для ведення черги студентів на консультацію з
 викладачами або менторами. Дозволяє створювати заявки на консультацію,
 переглядати поточну чергу, отримувати деталі конкретного запису та перевіряти
@@ -26,14 +28,3 @@ git clone [https://github.com/eightiesheadachetape/-engineering-culture](https:/
 cd -engineering-culture
 cp .env.example .env
 make run
-## Тести і лінтер
-
-Для запуску тестів і статичних перевірок виконайте команди `make test` та `make lint`:
-
-```bash
-make test
-make lint
-
-
-
-
