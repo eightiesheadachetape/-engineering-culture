@@ -209,3 +209,18 @@ def test_promo_combined_with_delivery_threshold():
 
     above_threshold_items = [{"name": "item", "price": 900, "quantity": 1}]
     assert calculate_order_total(above_threshold_items, "guest", "SPRING", "national") == 850
+
+
+def test_high_spend_vip_and_staff_discounts():
+    items = [{"name": "item", "price": 1200, "quantity": 1}]
+
+    assert calculate_order_total(items, "vip", None, "local") == 1020.0
+    assert calculate_order_total(items, "staff", None, "local") == 960.0
+
+
+def test_mixed_quantities_and_decimal_rounding():
+    items = [
+        {"name": "bulk", "price": 19.99, "quantity": 10},
+        {"name": "single", "price": 10.50, "quantity": 1},
+    ]
+    assert calculate_order_total(items, "regular", None, "local") == 200.4
