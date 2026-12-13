@@ -12,6 +12,24 @@ def test_empty_items_and_zero_quantity():
         )
         == 0
     )
+    assert (
+        calculate_order_total(
+            [{"name": "item", "price": 100, "quantity": -2}],
+            "regular",
+            None,
+            "local",
+        )
+        == 0
+    )
+    assert (
+        calculate_order_total(
+            [{"name": "item", "price": 0, "quantity": 5}],
+            "regular",
+            None,
+            "local",
+        )
+        == 0
+    )
 
 
 def test_negative_price_is_ignored():
@@ -110,6 +128,19 @@ def test_promo_codes_and_non_matching_promo():
     assert calculate_order_total(items, "regular", "WELCOME", "local") == 380
     assert calculate_order_total(items, "regular", "SPRING", "local") == 350
     assert calculate_order_total(items, "regular", "INVALID", "local") == 400
+
+
+def test_spring_promo_exact_minimum_threshold():
+    at_min = [{"name": "item", "price": 300, "quantity": 1}]
+    above_min = [{"name": "item", "price": 301, "quantity": 1}]
+
+    assert calculate_order_total(at_min, "guest", "SPRING", "local") == 300
+    assert calculate_order_total(above_min, "guest", "SPRING", "local") == 251
+
+
+def test_total_never_below_zero():
+    small_item = [{"name": "item", "price": 10, "quantity": 1}]
+    assert calculate_order_total(small_item, "guest", None, "local") >= 0
 
 
 def test_delivery_thresholds():
