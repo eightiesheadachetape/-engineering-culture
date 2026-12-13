@@ -28,3 +28,11 @@ git clone [https://github.com/eightiesheadachetape/-engineering-culture](https:/
 cd -engineering-culture
 cp .env.example .env
 make run
+
+## Тести і лінтер
+
+Для запуску тестів і перевірки стилю коду виконайте `make test` та `make lint`:
+
+```bash
+make test
+make lint
