@@ -4389,7 +4389,7 @@ INCIDENT_MARKER = "ЗОНД-ЛР10 "
 # не показує ніколи, і правило було б зеленим на незакритій аварії. Тому зонд
 # зсуває початок вікна в минуле: стан той самий, що на третій хвилині
 # навантаження. Без модуля або з переписаним вікном зсув нічого не робить.
-INCIDENT_PROBE = f'''import importlib
+INCIDENT_PROBE = f"""import importlib
 import json
 
 from fastapi.testclient import TestClient
@@ -4406,7 +4406,7 @@ if window is not None and isinstance(getattr(window, "_started", None), (int, fl
 client = TestClient(app, raise_server_exceptions=False)
 codes = [client.get("/items").status_code for _ in range(9)]
 print("{INCIDENT_MARKER}" + json.dumps(codes))
-'''
+"""
 
 
 def check_lr10_service(repo: Repo, run_slow: bool) -> list[Result]:
@@ -4573,7 +4573,7 @@ LITERAL_SECRET = re.compile(
 )
 PROBE_MARKER = "ЗОНД-ЛР11 "
 PROBE_FILE = "probe-lr11.csv"
-PROBE = f'''import json
+PROBE = f"""import json
 
 from fastapi.testclient import TestClient
 
@@ -4596,7 +4596,7 @@ print(
         }}
     )
 )
-'''
+"""
 
 
 def fetch_text(url: str) -> str | None:
