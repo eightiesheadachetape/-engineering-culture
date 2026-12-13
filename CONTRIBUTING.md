@@ -20,8 +20,7 @@
 
 ## Коміти
 
-Використовую Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`,
-`test:`, `chore:`.
+Використовую Conventional Commits: feat:, fix:, docs:, refactor:, test:, style:, chore:.
 
 Один коміт — це одна логічно завершена зміна (наприклад, оновлення документації
 задачі або додавання конкретного тесту), яка не залишає код у зламаному стані.
