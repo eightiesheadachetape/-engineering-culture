@@ -24,3 +24,4 @@ git clone [https://github.com/eightiesheadachetape/-engineering-culture](https:/
 cd -engineering-culture
 cp .env.example .env
 make run
+make test
